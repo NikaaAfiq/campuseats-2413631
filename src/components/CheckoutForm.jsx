@@ -11,15 +11,13 @@ const MAHALLAHS = [
   "Zubair",
 ];
 
-// A plain function: values in, erros object out. Empty object = valid.
-
 function validate(values) {
   const errors = {};
   if (values.name.trim().length < 3)
     errors.name = "Enter your name (at least 3 characters).";
   if (!values.mahallah) errors.mahallah = "Select your mahallah.";
-  if (values.pickupTime < "07:00" || values.pickupTime > "22:00")
-    errors.pickupTime = "Pickup time must be between 07:00 and 22:00.";
+  if (values.pickupTime < "08:00" || values.pickupTime > "22:00")
+    errors.pickupTime = "Pickup time must be between 08:00 and 22:00.";
   return errors;
 }
 
@@ -84,7 +82,7 @@ function CheckoutForm({ onPlaceOrder }) {
       />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
       <button type="submit" className="btn">
-        Place order
+        Place Order
       </button>
     </form>
   );

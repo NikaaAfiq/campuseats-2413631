@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, writeBatch } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, where, writeBatch } from "firebase/firestore";
 import { db } from '../firebase.js';
 
 // Every subscribe function returns an unsubscribe function for useEffect cleanup.
@@ -20,9 +20,15 @@ export function subscribeToVendor(vendorId, onData, onError) {
 }
 
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
-export function subscribeToMenu(vendorId, onData, onError){
+export function subscribeToMenu(vendorId, category, onData, onError){
+
+       const menuRef = collection(db, "vendors", vendorId, "menu");
+       const q = category && category !== "All"
+        ? query(menuRef, where("category", "==", category))
+        : menuRef;
+
        return onSnapshot(
-        collection(db, 'vendors', vendorId, 'menu'),
+        q,
         (snapshot) => onData(snapshot.docs.map((d) => ( { id: d.id, ...d.data() }))),
         onError,
     )

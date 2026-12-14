@@ -10,6 +10,9 @@ No Matric: 2413631
 
 ## Credit for Vendors (vendors.json)
 
-2413631 - Ayam Gepuk Top Global
-2412251 - Fateh Restaurant
+| Matric  | Shop       | 
+|---------|------------|
+| 2413631 | Ayam Gepuk Top Global |
+| 2412251 | Fateh Restaurant |
+
 

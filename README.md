@@ -4,11 +4,14 @@ CampusEats is a pre-order application for mahallah cafeterias. Students can brow
 
 Vendor manage their menu and order, an admin approves new stalls.
 
-## Student Details
-Name : Nik Muhammad Afiq Aminuddin bin Mat Ghazi
-No Matric: 2413631
+# Student Details
+| Matric | Name      | 
+|---------|------------|
+| 2413631 | Nik Muhammad Afiq Aminuddin bin Mat Ghazi |
 
-## Credit for Vendors (vendors.json)
+
+
+# Credit for Vendors (vendors.json)
 
 | Matric  | Shop       | 
 |---------|------------|

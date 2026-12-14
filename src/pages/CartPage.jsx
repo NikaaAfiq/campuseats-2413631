@@ -2,10 +2,28 @@ import { useNavigate } from "react-router";
 import useCart from "../hooks/useCart";
 import CartItem from "../components/CartItem";
 import CheckoutForm from "../components/CheckoutForm";
+import { useContext, useState } from 'react';
+import {useAuth} from '../hooks/useAuth.js';
+import { placeOrders } from '../services/orders.js';
+import { CartContext } from "../context/cart-context.js";
+
+
 
 function CartPage() {
-  const { cart, total, handleChangeQty, handleRemove, handlePlaceOrder } = useCart();
-  const navigate = useNavigate();
+  const { cart, total, handleChangeQty, handleRemove, clearCart } = useContext(CartContext);
+  const { user } = useAuth()
+  const [error, setError] = useState('')
+
+  async function handlePlaceOrder(details) {
+    setError('')
+    try {
+      await placeOrders(user, cart, details);
+      clearCart();
+      navigate("/orders");
+    } catch (err) {
+      setError(`Could not place the order: ${err.message}`);
+    }
+  }
 
   function onPlaceOrder(details) {
     handlePlaceOrder(details);
@@ -35,8 +53,16 @@ function CartPage() {
         </ul>
         <p className="cart-total">Total: RM {total.toFixed(2)}</p>
       </div>
-      <CheckoutForm onPlaceOrder={onPlaceOrder} />
+
+      {error && <p className="field-error" role="alert">{error}</p>}
+
+      <CheckoutForm
+        defaultName={user?.displayName ?? ""}
+        onPlaceOrder={handlePlaceOrder}
+      />
     </div>
+
+    
   );
 }
 

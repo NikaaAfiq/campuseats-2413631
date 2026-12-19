@@ -1,5 +1,7 @@
 # CampusEats
 
+## Live URL: https://campuseats-2413631.web.app
+
 CampusEats is a pre-order application for mahallah cafeterias. Students can browse stalls, order food, choose pickup time and watch the order move from Received to Ready
 
 Vendor manage their menu and order, an admin approves new stalls.

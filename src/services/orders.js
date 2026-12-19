@@ -1,20 +1,23 @@
 import {
   collection,
   doc,
+  getDoc,
   onSnapshot,
   query,
   where,
   serverTimestamp,
   writeBatch,
   updateDoc,
-  deleteDoc
+  deleteDoc,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
 
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
+
 // Update: change ONE field. The other fields of the order stay as they are.
 export function changePickupTime(orderId, pickupTime) {
-    return updateDoc(doc(db,'orders',orderId), { pickupTime })
-  }
+  return updateDoc(doc(db, "orders", orderId), { pickupTime });
+}
 
 // Delete: remove the whole document
 export function cancelOrder(orderId) {
@@ -29,6 +32,10 @@ export async function placeOrders(user, cart, details) {
     byVendor.set(line.item.vendorId, [...lines, line]);
   }
 
+  const snaps = await Promise.all(
+    [...byVendor.keys()].map((id) => getDoc(doc(db, "vendors", id))),
+  );
+  const vendors = Object.fromEntries(snaps.map((s) => [s.id, s.data()]));
 
   const batch = writeBatch(db);
   for (const [vendorId, lines] of byVendor) {
@@ -39,7 +46,8 @@ export async function placeOrders(user, cart, details) {
       mahallah: details.mahallah,
       pickupTime: details.pickupTime,
       vendorId,
-      vendorName: lines[0].item.vendorName,
+      vendorName: vendors[vendorId].name,
+      vendorOwnerUid: vendors[vendorId].ownerUid,
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
         name: item.name,
@@ -71,3 +79,22 @@ export function subscribeToMyOrders(uid, onData, onError) {
     onError,
   );
 }
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  if (!ownerUid) {
+    onData([]);
+    return () => {};
+  }
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+  return onSnapshot(
+    q,
+    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}
+
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });

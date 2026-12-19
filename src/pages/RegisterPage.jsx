@@ -29,7 +29,7 @@ function RegisterPage() {
       await register(name, email, password);
       navigate(goTo, { replace: true });
     } catch (error) {
-        setError(authErrorMessages.getErrorMessage(error.code));
+        setError(getErrorMessage(error.code));
     } finally {
         setBusy(false);
     }

@@ -23,7 +23,7 @@ function LoginPage() {
       await login(email, password);
       navigate(goTo, { replace: true });
     } catch (error) {
-      setError(authErrorMessages.getErrorMessage(error.code));
+      setError(getErrorMessage(error.code));
     } finally {
       setBusy(false);
     }

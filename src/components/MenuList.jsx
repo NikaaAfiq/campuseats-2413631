@@ -2,7 +2,7 @@ import useCart from "../hooks/useCart";
 import MenuItemCard from "./MenuItemCard";
 
 function MenuList({ items }) {
-  const { handleAddToCart } = useCart();
+  const { addToCart } = useCart();
 
   if (items.length === 0) {
     return <p className="muted">No items on this menu yet.</p>;
@@ -11,7 +11,7 @@ function MenuList({ items }) {
   return (
     <div className="grid">
       {items.map((item) => (
-        <MenuItemCard key={item.id} item={item} onAdd={handleAddToCart} />
+        <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
       ))}
     </div>
   );

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useSubscription } from "./useSubscription.js";
 import { subscribeToVendor, subscribeToMenu } from "../services/vendors.js";
+import { filterMenu } from "../filterMenu.js";
 
 export function useVendor(id, category = "All") {
   const v = useSubscription(subscribeToVendor, [id]);
@@ -11,7 +12,7 @@ export function useVendor(id, category = "All") {
     [m.data],
   );
   const active = categories.includes(category) ? category : "All";
-  const menu = active === "All" ? m.data : m.data.filter((i) => i.category === active);
+  const menu = useMemo(() => filterMenu(m.data, active), [m.data, active]);
 
   return {
     vendor: v.data,

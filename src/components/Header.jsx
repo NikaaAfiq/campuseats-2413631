@@ -6,7 +6,7 @@ function Header() {
   const { user, role, logout } = useAuth();
   const navigate = useNavigate();
 
-  const { cartCount } = useCart();
+  const { count:cartCount } = useCart();
 
   async function handleLogout() {
     await logout();
